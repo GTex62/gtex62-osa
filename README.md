@@ -223,7 +223,6 @@ See the core README and docs for provider schemas and cache contracts:
 
 - [gtex62-core README](../gtex62-core/README.md)
 - [Core Architecture](../gtex62-core/docs/architecture.md)
-- [Next Generation Model](../gtex62-core/docs/next-generation-model.md)
 
 ## Repository Layout
 
@@ -327,16 +326,20 @@ change is truly suite-specific.
 
 ## Troubleshooting
 
-Refresh the runtime examples from core:
+Create any missing runtime config from core (existing files are kept):
 
 ```bash
-bash scripts/bootstrap-runtime-root.sh --force
+bash scripts/bootstrap-runtime-root.sh
 ```
+
+Adding `--force` replaces existing runtime files with the core examples,
+including `site.toml` (API keys, location), `core.toml`, and profiles. Back up
+`~/.config/gtex62-core/` before using it.
 
 Refresh network cache manually:
 
 ```bash
-bash scripts/refresh_net_cache.sh
+bash ~/.config/conky/gtex62-core/providers/net/fetch_net.sh
 ```
 
 Check provider outputs:
